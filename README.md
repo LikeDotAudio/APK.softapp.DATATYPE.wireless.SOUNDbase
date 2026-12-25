@@ -1,6 +1,6 @@
 # DATATYPE.wireless.SOUNDbase
 
-> 📑 **Soundbase importer** — reads a Soundbase frequency report exported as CSV and publishes its wireless channels, one record per frequency, on the APK.audio bus.
+> 📑 **Soundbase importer** — reads a Soundbase frequency report exported as CSV and returns its wireless channels, one record per frequency, as the answer to a job on the APK.audio bus.
 >
 > 📚 **Wiki:** [Documentation/README.md](Documentation/README.md) — principles, architecture, delivery.
 
@@ -20,7 +20,7 @@ The parser is source compiled by somebody else; `SRC/` is the worker crate that 
 | File | What it is | Built by |
 | :-- | :-- | :-- |
 | `SRC/importer/` | The parser crate `apkaudio-wireless-soundbase` (pure; it publishes nothing) and `tests/fixtures.rs` | linked by the worker by path, and by MANAGEMENT.DataMigration by git rev (re-exported as `soundbase_importer`; `oaRustCore` re-exports that crate as `data_migration`) |
-| `SRC/check.sh` | Every check here in one command | `cargo test --workspace --locked` in `SRC/`, plus pytest for the Python edge |
+| `SRC/check.sh` | Every check here in one command | `cargo test --workspace --locked` in `SRC/` |
 | `test_data/SB PDF.pdf` | A Soundbase PDF report (20 frequencies) | — kept as the source of the CSV; nothing here reads PDF |
 | `test_data/SB PDF.csv` | The same report as CSV: `Group,Model,Band,Name,Preset,Spacing,Frequency` | the runner |
 | `display.json` | Launcher manifest (category `DATATYPE`) | the OS app tree (`OS/system/project-apps.json`) |
@@ -95,7 +95,7 @@ wireless kernel's (`apkaudio-wireless-kernel`, DATATYPE.wireless.CSV/SRC/kernel,
 ## 🧭 Philosophy
 
 - **One record out, whatever came in.** Four foreign formats feed the Data Migration tab; each importer emits the fields its GUI frame declares as headers (the rule in the `MANAGEMENT.DataMigration/mod.rs` header). Here: `SoundbaseChannel` against `Soundbase_Importer.json`.
-- **Parse, then let the daemon publish.** The parser returns; the data-migration daemon publishes retained on its own broker, and the bus holds the latest import for any tab that opens later. Nothing is stored in this repo.
+- **Parse, then answer.** The parser returns and the `wireless_soundbase` worker answers the job, unretained. The data-migration daemon that once published the parse retained is retired (LOOSE-datamigration-frames-to-workers). Nothing is stored in this repo.
 - **The PDF is the source, the CSV is what is parsed.** Soundbase's PDF is kept beside its CSV in `test_data/`; PDF reading belongs to `DATATYPE.wireless.PDF`, not here.
 
 ---
@@ -103,6 +103,13 @@ wireless kernel's (`apkaudio-wireless-kernel`, DATATYPE.wireless.CSV/SRC/kernel,
 ## 🗺 Plans
 
 None in this repo. Plans live in `Documentation/🛣Roadmap/roadmap.htm` of the APK.audio repo.
+
+## Manual, contracts and character
+
+- [Operator manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md)
+- [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

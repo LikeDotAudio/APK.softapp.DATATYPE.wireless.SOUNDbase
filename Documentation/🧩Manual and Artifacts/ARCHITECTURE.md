@@ -4,7 +4,7 @@
 
 ## Using it
 
-Export the Soundbase frequency report as CSV, then pick it in the Data Migration tab's *Soundbase* frame (`WEB.Frontend-Assets/SRC/FrontEnd/Gui_Frames/3_Data_Migration/2_Soundbase/Soundbase_Importer.json`). The browser reads it and posts it as a job, `{job_id, filename, text}`, not retained, to `APK.audio/System/Protocols/wireless_soundbase/outgoing/job`; the table draws the worker's answer on `…/wireless_soundbase/incoming/result`. No host path is ever sent.
+Export the Soundbase frequency report as CSV, then pick it in the Data Migration tab's *Soundbase* frame. The same frame sends a `.pdf` to the `wireless_pdf` worker. The frame file is `WEB.Frontend-Assets/SRC/FrontEnd/Gui_Frames/3_Data_Migration/2_Soundbase/Soundbase_Importer.json`. The browser reads it and posts it as a job, `{job_id, filename, text}`, not retained, to `APK.audio/System/Protocols/wireless_soundbase/outgoing/job`; the table draws the worker's answer on `…/wireless_soundbase/incoming/result`. No host path is ever sent.
 
 ## How it works
 
@@ -25,7 +25,7 @@ Export the Soundbase frequency report as CSV, then pick it in the Data Migration
 | Path | What |
 |---|---|
 | `SRC/importer/` | the parser crate `apkaudio-wireless-soundbase` and its unit tests (no publisher), `tests/fixtures.rs` over `test_data/SB PDF.csv`; MANAGEMENT.DataMigration depends on it by git rev |
-| `SRC/check.sh` | the one local check: `cargo test --workspace --locked` (+ pytest for the Python edge) |
+| `SRC/check.sh` | the one local check: `cargo test --workspace --locked` |
 | `test_data/SB PDF.csv`, `SB PDF.pdf` | one Soundbase report (20 frequencies) as CSV, and the PDF it came from |
 
 ## Testing
