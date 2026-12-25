@@ -75,3 +75,12 @@ The file is compiled into the binary (`SRC/src/lib.rs:37`).
 ## Addition: softapp declaration
 
 `display.json` declares `name`, `category` `DATATYPE`, `entry`, `tech` and `requires` (plugin `wireless_soundbase`, service `broker`).
+
+## Names in the source that are not contracts
+
+The source holds these names. Each one is not a contract, for the reason given.
+
+| Name | File and line | Why |
+|---|---|---|
+| `APK.audio/System/Protocols/wireless_test/Device/wireless_test_plan_` | `SRC/src/carriers.rs:257` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/<token>/Device/{key}/{leaf}` |
+| `APK.audio/System/Protocols/wireless_soundbase/Device/wireless_soundbase_plan_` | `SRC/src/lib.rs:233` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/<token>/Device/{key}/{leaf}` |
