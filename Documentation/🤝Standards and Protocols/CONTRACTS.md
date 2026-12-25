@@ -71,3 +71,7 @@ The file is compiled into the binary (`SRC/src/lib.rs:37`).
 
 - MQTT, through the shared runner `apk-plugin-runner` and `apkaudio-contracts`, tag `sdk-v2.5` (`SRC/Cargo.toml:36`).
 - MHz frequencies; ITU band names VHF and UHF for the carrier `band` leaf.
+
+## Addition: softapp declaration
+
+`display.json` declares `name`, `category` `DATATYPE`, `entry`, `tech` and `requires` (plugin `wireless_soundbase`, service `broker`).
